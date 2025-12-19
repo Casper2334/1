@@ -1,0 +1,51 @@
+﻿@model VetAppointmentMvc.Models.Pet
+
+@{
+    ViewData["Title"] = "Додати тварину";
+}
+
+<h2>Додати нову тварину</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form asp-action="Create">
+    <div class="form-group mb-3">
+        <label asp-for="Name" class="control-label">Кличка</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Species" class="control-label">Вид тварини (наприклад, Кіт, Собака)</label>
+        <input asp-for="Species" class="form-control" />
+        <span asp-validation-for="Species" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Age" class="control-label">Вік</label>
+        <input asp-for="Age" class="form-control" type="number" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ClientId" class="control-label">Власник</label>
+        <select asp-for="ClientId" class="form-control" asp-items="@(new SelectList(ViewBag.Clients, "Id", "FullName"))">
+            <option value="">-- Оберіть власника --</option>
+        </select>
+        <span asp-validation-for="ClientId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Додати тварину</button>
+        <a asp-action="Index" class="btn btn-secondary">Назад до списку</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

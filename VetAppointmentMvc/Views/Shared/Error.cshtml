@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Помилка";
+}
+
+<h1 class="text-danger">Помилка.</h1>
+<h2 class="text-danger">Виникла помилка під час обробки вашого запиту.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">На головну</a>
+</p>

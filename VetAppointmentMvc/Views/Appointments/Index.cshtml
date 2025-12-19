@@ -1,0 +1,44 @@
+﻿@model IEnumerable<VetAppointmentMvc.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Записи на прийом";
+}
+
+<h1>Записи до ветеринара</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Новий запис</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>Записів поки що немає.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Тварина</th>
+                <th>Власник</th>
+                <th>Дата і час</th>
+                <th>Причина</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Pet.Name (@item.Pet.Species)</td>
+                    <td>@item.Pet.Client.FullName</td>
+                    <td>@item.DateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.Reason</td>
+                    <td>
+                      
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
